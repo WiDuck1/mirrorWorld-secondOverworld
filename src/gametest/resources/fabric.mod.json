@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "mirrorworld-test",
+  "version": "1.0.0",
+  "name": "Mirror World Port Tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "com.erikwigdahl.mirrorworld.MirrorStonePortTest"
+    ]
+  }
+}

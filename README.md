@@ -47,9 +47,16 @@ This replaces the old `eriks-test-mod1` namespace. Existing items, dimension dat
 and player travel attachments under that namespace are not automatically migrated.
 Use a new test world for this version, or migrate an existing save before using it.
 
+This branch targets Minecraft **26.4**, Fabric Loader **0.20.1 or newer**, and
+Fabric API **0.169.3+26.4**.
+
 Install the mod and Fabric API on both the client and server, then restart the
 world/server so the new dimension loads. Build with `./gradlew build` (Java 25);
-the mod jar is `build/libs/mirrorworld-1.0.0.jar`.
+the mod jar is `build/libs/mirrorworld-fabric-26.4-1.0.0.jar`.
+
+Run `./gradlew runClientGameTest` to check dimension loading, the charging portal
+effect, movement cancellation, and travel in both directions in a fresh test world.
+The test mod is separate from the distributable jar.
 
 ## Setup
 
