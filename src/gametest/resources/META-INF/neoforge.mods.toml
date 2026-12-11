@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="mirrorworld_test"
+version="1.0.0"
+displayName="Mirror World Port Tests"
+[[dependencies.mirrorworld_test]]
+modId="mirrorworld"
+type="required"
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"

@@ -1,5 +1,5 @@
 plugins {
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'maven-publish'
 }
 
@@ -13,13 +13,40 @@ java {
 tasks.withType(JavaCompile).configureEach { options.release = 25 }
 sourceSets.main.java.srcDir 'src/client/java'
 sourceSets.main.resources.srcDir 'src/client/resources'
+sourceSets { gametest }
+dependencies { gametestImplementation sourceSets.main.output }
 neoForge {
     version = project.neoforge_version
-    runs {
-        client { client(); gameDirectory = file('run/neoforge-client') }
-        server { server(); gameDirectory = file('run/neoforge-server'); programArgument '--nogui' }
+    addModdingDependenciesTo sourceSets.gametest
+    mods {
+        mirrorworld { sourceSet sourceSets.main }
+        mirrorworld_test { sourceSet sourceSets.gametest }
     }
-    mods { mirrorworld { sourceSet sourceSets.main } }
+    runs {
+        client { client(); gameDirectory = file('run/neoforge-client'); loadedMods = [mods.mirrorworld] }
+        server { server(); gameDirectory = file('run/neoforge-server'); programArgument '--nogui'; loadedMods = [mods.mirrorworld] }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('build/run/neoforge-gametest')
+            sourceSet = sourceSets.gametest
+            programArguments.addAll('--tests', 'mirrorworld_test:*')
+        }
+        clientSmoke {
+            client()
+            gameDirectory = file('build/run/neoforge-client-smoke')
+            sourceSet = sourceSets.gametest
+            systemProperty 'mirrorworld.clientSmokeTest', 'true'
+        }
+    }
+}
+// The vanilla test server uses this preset instead of datapack dimensions. Include
+// the production dimension definition so the tests exercise its real generator.
+tasks.named('processGametestResources', ProcessResources) {
+    def dimension = file('src/main/resources/data/mirrorworld/dimension/resource_world.json')
+    inputs.file dimension
+    filesMatching('data/minecraft/worldgen/world_preset/flat_all_dimensions.json') {
+        expand mirror_dimension: dimension.text.trim()
+    }
 }
 processResources {
     def metadata = [version: project.version, minecraft_version: project.minecraft_version,

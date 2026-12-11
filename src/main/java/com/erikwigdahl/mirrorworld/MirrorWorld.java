@@ -23,7 +23,7 @@ public class MirrorWorld {
     public static final String MOD_ID = "mirrorworld";
     public static final ResourceKey<Level> RESOURCE_WORLD = ResourceKey.create(Registries.DIMENSION, id("resource_world"));
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
-    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MOD_ID);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, MOD_ID);
     public static final Supplier<AttachmentType<CompoundTag>> TRAVEL_POSITIONS = ATTACHMENTS.register("travel_positions",
             () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC.fieldOf("positions")).copyOnDeath().build());
     public static final Supplier<AttachmentType<Boolean>> MIRROR_CHARGING = ATTACHMENTS.register("mirror_charging",

@@ -11,7 +11,7 @@ description='''Travel between the Overworld and Mirror World using a craftable M
 [[dependencies.mirrorworld]]
 modId="neoforge"
 type="required"
-versionRange="[${neoforge_version},26.4)"
+versionRange="[${neoforge_version},26.5)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.mirrorworld]]

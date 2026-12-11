@@ -47,15 +47,21 @@ This replaces the old `eriks-test-mod1` namespace. Existing items, dimension dat
 and player travel attachments under that namespace are not automatically migrated.
 Use a new test world for this version, or migrate an existing save before using it.
 
-Install NeoForge 26.3.0.69-beta or newer for Minecraft 26.3 and this mod on both the client and server, then restart the
+Install NeoForge 26.4.0.16-beta or newer for Minecraft 26.4 and this mod on both the client and server, then restart the
 world/server so the new dimension loads. Build with `./gradlew build` (Java 25);
-the mod jar is `build/libs/mirrorworld-neoforge-26.3-1.0.0.jar`.
+the mod jar is `build/libs/mirrorworld-neoforge-26.4-1.0.0.jar`.
 
 ## Setup
 
-This branch targets Minecraft 26.3 with NeoForge and Java 25. Import the Gradle project into IntelliJ IDEA. Run `./gradlew runClient` or `./gradlew runServer` for development.
+This branch targets Minecraft 26.4 with NeoForge and Java 25. Import the Gradle project into IntelliJ IDEA. Run `./gradlew runClient` or `./gradlew runServer` for development.
 
 Travel positions are stored using NeoForge attachments. Existing Fabric player attachments are not automatically migrated; use a new test world when testing the port.
+
+Run `./gradlew runGameTestServer` to check charging, movement cancellation, and
+round-trip travel with saved positions and viewing directions in an isolated test
+world. Run `./gradlew runClientSmoke` to check client startup, resource loading,
+and portal mixin application; the client closes automatically after this check.
+The test mod and its world preset are excluded from the distributable jar.
 
 ## License
 
